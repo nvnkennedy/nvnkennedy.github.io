@@ -1,0 +1,542 @@
+/* The interactive display at the top of the page */
+#hold { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gb); background: none; display: grid; place-items: center; cursor: pointer }
+#hold:hover { border-color: var(--ink) }
+#hold svg { width: 20px; height: 20px }
+#hold .pl, #hold[aria-pressed="true"] .pa { display: none }
+#hold[aria-pressed="true"] .pl { display: block }
+.live { --y: #6db7ff; position: relative; margin-top: clamp(22px, 2.3vw, 36px); color: rgb(244, 245, 246); display: grid }
+.live * { box-sizing: border-box }
+.live button { font: inherit; color: inherit; background: none; border: 0px; cursor: pointer; margin: 0px; min-height: 0px }
+.live button:focus-visible, .live a:focus-visible { outline: 3px solid var(--y); outline-offset: 2px }
+.live p, .live h3 { margin: 0px; color: inherit; max-width: none }
+.pn { position: relative; overflow: hidden; min-width: 0px; min-height: 0px }
+.clus { display: grid }
+.spd { align-items: baseline; gap: 10px }
+.spd b { font-weight: 600; letter-spacing: -0.05em; font-variant-numeric: tabular-nums }
+.mid canvas { position: absolute; inset: 0px; width: 100%; height: 100%; display: block }
+.tabs6 { z-index: 3; left: 12px; right: 12px; bottom: 12px; display: flex; border-radius: 13px }
+.tabs6 button { font-weight: 550; white-space: nowrap }
+.turn6 { position: absolute; z-index: 2; left: 12px; top: 12px; display: flex; gap: 14px; align-items: center; border-radius: 14px; padding: 12px 18px 12px 14px }
+.turn6 svg { width: 38px; height: 38px; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round }
+.turn6 b { display: block; font-size: 25px; line-height: 1.1; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums }
+.turn6 span { font-size: 15px }
+.eta6 { position: absolute; z-index: 2; right: 12px; top: 12px; border-radius: 14px; padding: 11px 16px; text-align: right; font-size: 15px; color: rgb(201, 205, 212) }
+.eta6 b { display: block; font-size: 21px; font-weight: 650 }
+.over { position: absolute; inset: 0px 0px 64px; display: none; background: rgb(27, 29, 33); z-index: 2 }
+.live[data-on="play"] .play, .live[data-on="app"] .apps6 { display: grid }
+.live[data-on="play"] :is(.turn6, .eta6), .live[data-on="app"] :is(.turn6, .eta6) { display: none }
+.play { grid-template-columns: 74px minmax(0px, 1fr); inset: 0px 0px 64px; background: linear-gradient(145deg, rgb(112, 118, 127), rgb(59, 63, 70) 55%, rgb(38, 40, 45)) }
+.side { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 0px }
+.side b { font-size: 16px }
+.side .ap { width: 42px; height: 42px; border-radius: 10px }
+.apg { display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); align-content: center; gap: clamp(12px, 1.6vw, 24px) 6px; padding: 10px 16px }
+.apg li { display: grid; justify-items: center; gap: 7px; font-size: 15px; font-weight: 500; color: rgb(255, 255, 255) }
+.apg, .side { list-style: none; margin: 0px }
+.ap { display: grid; place-items: center; width: clamp(50px, 4.7vw, 68px); aspect-ratio: 1 / 1; border-radius: 24% }
+.ap svg { width: 60%; height: 60% }
+.aa { display: none }
+.live[data-on="auto"] .mid canvas { inset: 12px auto auto 12px; width: calc(60% - 18px); border-radius: 16px }
+.live[data-on="auto"] .turn6 { left: 20px; top: 20px; padding: 8px 14px 8px 10px }
+.live[data-on="auto"] .turn6 svg { width: 28px; height: 28px }
+.live[data-on="auto"] .turn6 b { font-size: 20px }
+.live[data-on="auto"] .eta6 { display: none }
+.live[data-on="auto"] .aa { display: block }
+.song { position: absolute; right: 12px; top: 12px; width: calc(40% - 6px); border-radius: 16px; display: flex; flex-direction: column }
+.song b { font-weight: 650 }
+.task { position: absolute; left: 12px; right: 12px; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0px 8px; list-style: none; margin: 0px }
+.task .ap { width: 44px; border-radius: 50% }
+.task li:last-child { margin-left: auto; font-size: 19px; font-weight: 600 }
+.tools6 { display: grid }
+.tools6 h3 { font-weight: 600; letter-spacing: 0px }
+.tg { display: grid; grid-auto-rows: minmax(0px, 1fr); min-height: 0px }
+.tg button { display: flex; align-items: center; font-weight: 550 }
+.tg svg { width: 26px; height: 26px; flex: 0 0 auto; fill: none; stroke: var(--y); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.live #hold { display: grid; place-items: center; padding: 0px; position: static; border: 0px }
+.live #hold svg { width: 20px; height: 20px; stroke: rgb(255, 255, 255); fill: none; stroke-width: 2.2 }
+.info { padding: clamp(18px, 2.4vw, 34px); display: grid; align-content: center; gap: 12px }
+.info[hidden] { display: none }
+.info h3 { font-weight: 680; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(28px, 2.7vw, 40px) !important }
+.info p { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; color: rgb(227, 229, 233); max-width: 44ch }
+.info a { color: var(--y); font-weight: 600; font-size: 17px; text-underline-offset: 4px; justify-self: start; padding: 8px 0px }
+.info .shut { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 10px; background: rgb(43, 46, 52); font-size: 24px; line-height: 1 }
+main a:not(.btn, .bigs a, .prows a, .cards a, .crumb) { text-decoration-color: var(--sig) }
+@media (max-width: 1100px){
+.tg { grid-template-columns: repeat(4, minmax(0px, 1fr)) }
+}
+@media (max-width: 760px){
+.tools6 { grid-column: 1 }
+.spd { flex-wrap: wrap; align-content: center; gap: 4px 10px }
+.play { grid-template-columns: 60px minmax(0px, 1fr) }
+.apg { padding: 8px }
+.apg li { font-size: 14px }
+.turn6 b { font-size: 22px }
+.song { padding: 13px }
+.live[data-on="auto"] .turn6 span { display: none }
+.task { gap: 8px }
+.task .ap { width: 38px }
+}
+@media (max-width: 350px){
+.eta6, .task li:nth-child(4) { display: none }
+}
+.live:is([data-on="play"], [data-on="app"]) .mid canvas { visibility: hidden }
+.live .over { inset: 0px }
+.live[data-on="auto"] .song { width: calc(40% - 18px) }
+@media (max-width: 760px){
+.live { margin-inline: 0px }
+}
+@media (max-width: 399px){
+.tabs6 button { flex: 1 1 auto; padding: 0px 5px }
+.tabs6 { left: 6px; right: 6px; bottom: 6px }
+.eta6 { display: none }
+.info { gap: 7px; padding: 14px 14px 62px !important }
+.info p { font-size: 16px; line-height: 1.42 }
+.info h3 { font-size: 25px !important }
+}
+@media (max-width: 350px){
+.tg button { gap: 8px }
+.tg svg { width: 22px; height: 22px }
+}
+.live { padding: 12px; gap: 12px; border-radius: 30px; grid-template-columns: minmax(0px, 24fr) minmax(0px, 46fr) minmax(0px, 30fr); grid-template-rows: minmax(0px, 1fr) 72px; height: clamp(520px, 43vw, 640px) }
+.pn { border-radius: 20px }
+.clus { padding: 16px 16px 14px }
+.spd { display: grid; place-items: center; position: relative; margin: 0px auto }
+.spd > svg { width: 100%; display: block }
+.spd > div { position: absolute; inset: 0px; display: grid; place-content: center; text-align: center }
+.spd b { min-width: 0px }
+.spd small { color: rgb(188, 195, 220) }
+.spd path { fill: none }
+.turn6 svg { stroke: rgb(255, 255, 255) }
+.turn6 span { color: rgb(227, 236, 255) }
+.eta6 b { color: rgb(93, 255, 180) }
+.live .over { padding-bottom: 0px }
+.live .side { margin-bottom: 0px }
+.live .info { padding-bottom: clamp(18px, 2.4vw, 34px) }
+.side { background: rgba(5, 7, 26, 0.8) }
+.apg li { text-shadow: rgba(0, 0, 0, 0.6) 0px 1px 3px }
+.info .ap { width: 68px }
+.info .ap svg, .tg .ap svg { fill: none; stroke: rgb(255, 255, 255); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; width: 58%; height: 58% }
+.bar6 { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0px 14px }
+.tabs6 { position: static; flex: 1 1 0%; background: none; margin: 0px auto; padding: 0px }
+.tabs6 [aria-pressed="true"] { font-weight: 650 }
+.temp { display: flex; align-items: center; gap: 4px }
+.temp output { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; min-width: 2.35em; text-align: center }
+.temp output::after { content: "°" }
+.temp button { width: 44px; height: 44px; border-radius: 50%; font-size: 25px; line-height: 1; padding: 0px }
+.temp button:hover { background: rgba(255, 255, 255, 0.15) }
+.live #hold { width: 44px; height: 44px; border-radius: 14px; flex: 0 0 auto }
+.tools6 { grid-template-rows: auto minmax(0px, 1fr) auto; padding: 16px; gap: 10px }
+.top6 { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; color: rgb(188, 195, 220) }
+.top6 b { color: rgb(255, 255, 255); font-weight: 600 }
+.tools6 h3 { padding: 0px; font-size: 18px !important }
+.tg { grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 4px }
+.tg button { flex-direction: column; justify-content: center; gap: 9px; padding: 0px; background: none; font-size: 15.5px; border-radius: 16px; text-align: center }
+.tg button:hover { background: rgba(255, 255, 255, 0.08) }
+.tg [aria-pressed="true"] { color: rgb(255, 255, 255) }
+.tg .ap { width: clamp(50px, 4.5vw, 66px) }
+.tg [aria-pressed="true"] svg { stroke: rgb(255, 255, 255) }
+.mus6 { border-radius: 16px }
+.mus6 b { font-size: 19px; font-weight: 650 }
+.live[data-on="auto"] .mid { background: rgb(5, 6, 15) }
+.live[data-on="auto"] .mid canvas, .song { height: calc(100% - 88px) }
+.task { bottom: 12px }
+@media (max-width: 1100px){
+.live { height: auto; grid-template-columns: minmax(0px, 36fr) minmax(0px, 64fr); grid-template-rows: none }
+.tools6 { grid-column: 1 / -1; grid-template-rows: auto auto }
+.top6 { grid-column: 1 / -1 }
+.tg { grid-auto-rows: 98px }
+.spd { width: min(100%, 230px) }
+}
+@media (max-width: 760px){
+.live { grid-template-columns: minmax(0px, 1fr); padding: 8px; gap: 8px; border-radius: 24px; box-shadow: rgb(61, 70, 117) 0px 0px 0px 1px, rgb(5, 6, 12) 0px 0px 0px 5px, rgb(61, 70, 117) 0px 0px 0px 6px }
+.clus { padding: 12px 14px }
+.spd { margin: 0px }
+.tg { grid-template-columns: repeat(4, minmax(0px, 1fr)); grid-auto-rows: 92px }
+.tg button { font-size: 15px }
+.tg .ap { width: 54px }
+.bar6 { height: auto; justify-content: space-between; padding: 10px; order: 2; grid-column: 1 }
+.tools6 { order: 3 }
+.tabs6 { flex: 1 0 100%; order: -1; max-width: none }
+}
+@media (max-width: 399px){
+.info .ap { width: 52px }
+.info { padding-bottom: 14px !important }
+.tabs6 button { font-size: 14px }
+.temp output { font-size: 22px }
+.temp button { width: 40px }
+}
+@media (max-width: 350px){
+.tg button { padding: 0px; font-size: 14px }
+.tools6 { padding-inline: 8px }
+.tg .ap { width: 48px }
+.bar6 { gap: 4px }
+}
+@media (min-width: 1001px){
+.live { margin-top: 24px }
+}
+.live .shut { background: rgb(38, 48, 112) }
+.tg [aria-pressed="true"] { background: rgb(51, 64, 143) !important }
+@media (min-width: 761px) and (max-width: 920px){
+.bar6 { gap: 6px; padding: 0px 8px }
+.temp { gap: 0px }
+.temp output { font-size: 21px }
+.temp button { width: 40px }
+.tabs6 { gap: 5px }
+.tabs6 button { font-size: 15px; padding: 0px 5px; flex: 1 1 auto }
+}
+.live { box-shadow: rgb(0, 0, 0) 0px 0px 0px 1px, rgb(89, 98, 122) 0px 0px 0px 2px, rgb(10, 12, 18) 0px 0px 0px 9px, rgb(58, 66, 87) 0px 0px 0px 10px, rgba(255, 255, 255, 0.11) 0px 1px 0px inset, rgb(0, 0, 0) 0px 40px 80px -30px }
+.spd { width: min(100%, 280px) }
+.spd > svg { margin: 0px }
+.spd > div { padding: 0px }
+.spd b { font-size: clamp(40px, 3.7vw, 54px); line-height: 1 }
+.spd small { font-size: 14px }
+.spd path { stroke-linecap: butt }
+.trk { stroke: rgb(26, 35, 64) !important; stroke-width: 9 }
+.val { stroke-width: 9; stroke-dasharray: 100, 200 }
+.spd svg { stroke: none; stroke-width: 0; fill: none }
+.spd .val, .spd .trk { fill: none !important }
+.spd text { stroke: none }
+#needle path { fill: rgb(255, 81, 64) }
+.spd .gls { fill: url("#gl") }
+#needle { transform-box: view-box; transform-origin: 120px 120px }
+.trip { align-self: end; display: grid; gap: 8px; min-height: 0px }
+.trip p { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; color: rgb(188, 198, 221) }
+.trip b { color: rgb(255, 255, 255); font-weight: 600; font-size: 18px }
+.trip small { font-size: 14px; color: rgb(188, 198, 221); font-weight: 450 }
+.clus { grid-template-rows: auto minmax(0px, 1fr) }
+.mepos { position: absolute; z-index: 1; pointer-events: none }
+.live:is([data-on="play"], [data-on="app"]) .mepos { display: none }
+.mid canvas.flat { background: url("../pics/map.webp") center center / cover }
+.ap { box-shadow: rgba(0, 0, 0, 0.467) 0px 5px 12px, rgba(255, 255, 255, 0.4) 0px 1px 0px inset, rgba(0, 0, 0, 0.2) 0px -2px 4px inset }
+.mus6 img { width: 92px; height: 92px; border-radius: 12px; display: block; object-fit: cover }
+.tabs6 [aria-pressed="true"] { color: rgb(255, 255, 255) }
+@media (max-width: 760px){
+.clus { grid-template-columns: auto minmax(0px, 1fr); grid-template-rows: minmax(0px, 1fr); gap: 16px }
+.spd { width: 164px; grid-row: 1; align-self: center }
+.spd b { font-size: 34px }
+.spd small { font-size: 13px }
+.trip { align-self: center; grid-column: 2 }
+.trip p { display: block; font-size: 15px; line-height: 1.3 }
+.trip p b { display: block; font-size: 17px }
+}
+@media (max-width: 350px){
+.spd { width: 136px }
+.spd b { font-size: 29px }
+.trip small { font-size: 12px }
+.clus { padding: 10px; gap: 10px }
+}
+.own { display: block; width: calc(100% + 32px); margin: 0px -16px -16px; height: auto; max-width: none; cursor: pointer; border-radius: 0px 0px 20px 20px; align-self: end }
+.trip { overflow: visible }
+.trip p:nth-of-type(2) { display: none }
+.mepos { left: 0px; top: 0px; width: 0px; height: 0px }
+.mepos img { position: absolute; height: auto; max-width: none }
+.live[data-on="play"] .mepos, .live[data-on="app"] .mepos, .live[data-on="car"] .mepos, .live[data-on="car"] :is(.turn6, .eta6) { display: none }
+.live[data-on="car"] .mid canvas { visibility: hidden }
+.live[data-on="car"] .veh { display: grid; grid-template-rows: minmax(0px, 1fr) auto auto; justify-items: center; gap: 4px; padding: 0px 0px 14px }
+.live .veh { overflow: hidden }
+.veh img { max-width: none; height: 100%; object-fit: contain; cursor: grab; touch-action: pan-y; user-select: none }
+.veh img:active { cursor: grabbing }
+.veh label { display: grid; justify-items: center; gap: 2px; font-size: 15px; color: rgb(188, 198, 221); width: min(320px, 70%) }
+.veh input { width: 100%; height: 30px; accent-color: rgb(59, 139, 255); margin: 0px; cursor: pointer }
+.veh p { display: flex; justify-content: space-around; width: 100%; font-size: 15px; color: rgb(188, 198, 221); text-align: center }
+.veh p b { display: block; color: rgb(255, 255, 255); font-size: 20px; font-weight: 600 }
+@media (max-width: 1100px){
+.bar6 { height: auto; flex-wrap: wrap; justify-content: space-between; padding: 12px }
+.tabs6 { flex: 1 0 100%; order: -1; max-width: none }
+.own { width: 100%; margin: 0px 0px -8px }
+}
+@media (max-width: 760px){
+.trip p:nth-of-type(1) { display: none }
+.own { width: calc(100% + 14px); margin: 0px -14px 0px 0px; mask: radial-gradient(60% 66%, rgb(0, 0, 0) 60%, rgba(0, 0, 0, 0)) }
+.mepos img { width: 124px; left: -62px; top: -63px }
+}
+.live { --amb: #2f8bff; --l: clamp(270px,22.5%,360px); --r: clamp(300px,25%,390px) }
+.live [hidden] { display: none !important }
+.live button svg { pointer-events: none }
+.mc, .rw, .vl, .zm { display: flex; align-items: center }
+.mc { gap: 10px; justify-content: center }
+.mc button { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 0px }
+.mc button:hover { background: rgba(255, 255, 255, 0.12) }
+.mc svg { width: 24px; height: 24px; fill: rgb(255, 255, 255); display: block }
+.mc .pp { width: 56px; height: 56px; background: rgb(255, 255, 255) }
+.mc .pp:hover { background: rgb(223, 232, 255) }
+.mc .pp svg { fill: rgb(10, 14, 26) }
+.pp .pa, .pp.on .pl { display: none }
+.pp.on .pa { display: block }
+.seek { position: relative; height: 34px; --p: 20% }
+.wv { position: absolute; inset: 0px; display: flex; align-items: center; gap: 3px; overflow: hidden; mask: linear-gradient(90deg,#000 var(--p),#0006 var(--p)) }
+.wv i { flex: 1 1 0%; min-width: 2px; border-radius: 2px; background: rgb(255, 255, 255); transform: scaleY(0.8) }
+.playing .wv i { animation: wv 1s ease-in-out var(--d) infinite alternate }
+@media (prefers-reduced-motion: reduce){
+.playing .wv i { animation: auto ease 0s 1 normal none running none }
+}
+.seek input { position: absolute; inset: 0px; width: 100%; height: 100%; margin: 0px; opacity: 0; cursor: pointer }
+.seek::after { content: ""; position: absolute; left: var(--p); top: 2px; bottom: 2px; width: 3px; margin-left: -1px; border-radius: 2px; background: rgb(255, 255, 255); pointer-events: none }
+.seek:focus-within { outline: 3px solid var(--y); outline-offset: 3px; border-radius: 6px }
+.seek:has(input:not(:focus-visible)) { outline: 0px }
+.live .tm { display: flex; justify-content: space-between; font-size: 14px; color: rgb(203, 212, 234); font-variant-numeric: tabular-nums; margin-top: 3px }
+.snd { display: flex; align-items: center; gap: 8px; height: 44px; border-radius: 14px; white-space: nowrap; padding: 0px 12px !important; font-size: 15px !important; color: rgb(230, 236, 251) !important }
+.snd:hover { background: rgba(255, 255, 255, 0.12) !important }
+.snd svg { width: 22px; height: 22px; fill: none; stroke: rgb(255, 255, 255); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto }
+.snd .w, .snd .onn, .snd.on .x, .snd.on .off { display: none }
+.snd.on .w { display: block }
+.snd.on .onn { display: inline }
+.mus6 { display: grid; grid-template-columns: 76px minmax(0px, 1fr); gap: 8px 14px; padding: 12px 14px 8px; align-items: center }
+.mus6 .cv6 { padding: 0px; border-radius: 12px; overflow: hidden }
+.mus6 .cov { width: 76px; height: 76px; border-radius: 12px; display: block; object-fit: cover }
+.mus6 .rw { grid-column: 1 / -1; justify-content: space-between }
+.mus6 .seek { height: 26px; margin-top: 4px }
+.mus6 .mc { gap: 4px }
+.mus6 .mc .pp { width: 48px; height: 48px }
+.live .over { background: rgb(13, 19, 34) }
+.live[data-on="music"] .mus, .live[data-on="phone"] .pho, .live[data-on="set"] .stt, .live[data-on="cv"] .cvs { display: grid }
+.live:not([data-on="map"]) :is(.zm) { display: none }
+.zm { position: absolute; z-index: 2; right: 12px; bottom: 14px; flex-direction: column; border-radius: 14px }
+.zm button { width: 46px; height: 46px; line-height: 1; border-radius: 14px; font-size: 25px !important }
+.zm button:hover { background: rgba(255, 255, 255, 0.12) }
+.mus { grid-template-rows: auto auto; gap: clamp(16px, 3vh, 36px); padding: clamp(16px, 2vw, 30px); align-content: center }
+.big6 { display: grid; grid-template-columns: minmax(0px, auto) minmax(0px, 1fr); gap: clamp(16px, 2vw, 30px); align-items: center }
+.big6 .cov { width: clamp(120px, 15vw, 230px); height: auto; aspect-ratio: 1 / 1; border-radius: 18px; display: block; object-fit: cover; box-shadow: rgba(0, 0, 0, 0.6) 0px 14px 34px }
+.live .big6 h3, .live .pho h3, .live .stt h3, .live .cvs h3 { font-weight: 680; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(26px, 2.3vw, 38px) !important }
+.big6 .seek { height: 44px; margin-top: 12px }
+.big6 .mc { margin-top: 6px; gap: 16px }
+.vl { gap: 10px; justify-content: center; margin-top: 4px }
+.vl input { width: min(150px, 36%); accent-color: rgb(255, 255, 255); height: 30px; margin: 0px }
+.list6 { list-style: none; margin: 0px; padding: 0px; display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px; align-content: end }
+.list6 button { display: grid; grid-template-columns: 46px minmax(0px, 1fr) auto auto; gap: 12px; align-items: center; width: 100%; padding: 8px 14px 8px 8px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); text-align: left; font-size: 16px }
+.list6 button:hover { background: rgba(255, 255, 255, 0.14) }
+.list6 img { width: 46px; height: 46px; border-radius: 9px; display: block; object-fit: cover }
+.list6 b { font-weight: 600 }
+.list6 small { font-size: 14px; color: rgb(203, 212, 234) }
+.list6 [aria-current="true"] { background: rgba(255, 255, 255, 0.17); box-shadow: inset 0 0 0 1.5px var(--amb) }
+.eq6 { display: none; gap: 3px; height: 16px; align-items: end }
+[aria-current="true"] .eq6 { display: flex }
+.eq6 i { width: 3px; height: 100%; border-radius: 1px; background: rgb(255, 255, 255); transform: scaleY(0.4); transform-origin: center bottom }
+.playing .eq6 i { animation: 0.6s ease-in-out 0s infinite alternate none running eq6 }
+.eq6 i:nth-child(2) { animation-delay: -0.35s !important }
+.eq6 i:nth-child(3) { animation-delay: -0.15s !important }
+@media (prefers-reduced-motion: reduce){
+.playing .eq6 i { animation: auto ease 0s 1 normal none running none }
+}
+.pho, .stt { align-content: center; gap: clamp(12px, 1.5vw, 22px); padding: clamp(16px, 2.6vw, 44px) }
+.pho ul { list-style: none; margin: 0px; padding: 0px; display: grid; gap: 10px }
+.pho a { display: flex; align-items: center; gap: 16px; padding: 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.07); color: rgb(223, 230, 246); text-decoration: none; font-size: 16px; overflow-wrap: anywhere }
+.pho a:hover { background: rgba(255, 255, 255, 0.15) }
+.pho a b { display: block; color: rgb(255, 255, 255); font-size: 18px; font-weight: 620 }
+.pho .ap { width: 52px; flex: 0 0 auto }
+.live .cvs { grid-template-rows: auto minmax(0px, 1fr); gap: clamp(12px, 2vh, 20px); padding: clamp(16px, 2vw, 30px) clamp(16px, 2.2vw, 34px) clamp(16px, 1.6vw, 24px) }
+.cvs ul { list-style: none; margin: 0px; padding: 0px; display: flex; justify-content: center; gap: clamp(12px, 3vw, 48px); min-height: 0px }
+html[lang="de"] .cvs li:last-child { order: -1 }
+.cvs li { display: flex; min-width: 0px; flex: 0 1 300px }
+.cvs a { display: grid; grid-template-rows: minmax(0px, 1fr) auto; gap: 12px; width: 100%; color: rgb(255, 255, 255); text-decoration: none }
+.cvs img { width: 100%; height: auto; max-height: 100%; align-self: end; object-fit: cover; object-position: center top; border-radius: 6px 6px 0px 0px; background: rgb(255, 255, 255); mask: linear-gradient(#000 78%, #0000); transition: translate 0.25s }
+.cvs a:hover img { translate: 0px -6px }
+.cvs .dl { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 6px 16px; border-radius: 16px; background: rgb(31, 111, 229); font-size: 15px; line-height: 1.25; transition: background 0.2s }
+.cvs a:hover .dl { background: rgb(11, 87, 216) }
+.cvs .dl svg { width: 22px; height: 22px; flex: 0 0 auto; stroke: rgb(255, 255, 255); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.cvs .dl b { display: block; font-size: 17px; font-weight: 650 }
+@media (max-width: 760px){
+.live .cvs { grid-template-rows: auto auto; align-content: center; gap: 14px; padding: 14px }
+.cvs ul { flex-direction: column; gap: 10px }
+.cvs li { flex: 0 0 auto }
+.cvs a { grid-template-columns: clamp(84px, 30vw, 128px) minmax(0px, 1fr); grid-template-rows: auto; gap: 14px; align-items: center; padding: 10px 12px 0px 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.07) }
+.cvs img { max-height: 150px }
+.cvs .dl { min-height: 64px; padding: 8px; gap: 10px; margin-bottom: 10px }
+}
+@media (max-width: 350px){
+.cvs a { grid-template-columns: 78px minmax(0px, 1fr); gap: 10px }
+.cvs .dl { font-size: 13.5px; gap: 7px }
+.cvs .dl svg { width: 18px }
+}
+.stt > div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+.stt > div p { flex: 1 0 100%; font-size: 16px; color: rgb(203, 212, 234) }
+.stt button { height: 48px; padding: 0px 22px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); font-size: 16.5px; font-weight: 550 }
+.stt button:hover { background: rgba(255, 255, 255, 0.16) }
+.stt [aria-pressed="true"] { background: rgb(255, 255, 255); color: rgb(10, 14, 26) }
+.stt .sw { width: 48px; padding: 0px; border-radius: 50%; background: var(--c) !important }
+.stt .sw[aria-pressed="true"] { box-shadow: rgb(10, 14, 26) 0px 0px 0px 3px, rgb(255, 255, 255) 0px 0px 0px 6px }
+.side ul { list-style: none; margin: 0px; padding: 0px; display: grid; gap: 12px }
+.side button { padding: 0px; border-radius: 14px; display: grid; justify-items: center; gap: 7px; font-size: 15px; font-weight: 500 }
+.apg button { border-radius: 14px; display: grid; justify-items: center; gap: 7px; font-size: 15px; font-weight: 500 }
+.task button { padding: 0px; border-radius: 14px; display: grid; justify-items: center; gap: 7px; font-size: 15px; font-weight: 500 }
+.side button > span:last-child, .task button > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.apg button { width: 100%; padding: 6px 0px }
+.apg button:hover, .side button:hover, .task button:hover { filter: brightness(1.15) }
+.song { gap: 8px; padding: 14px }
+.song .cov { width: min(120px, 56%); height: auto; aspect-ratio: 1 / 1; border-radius: 12px; object-fit: cover; display: block }
+.song .mc { margin-top: auto }
+.song b { font-size: 20px }
+.song .mc svg { width: 24px; fill: rgb(255, 255, 255) }
+.song .mc .pp svg { width: 24px; fill: rgb(10, 14, 26) }
+.val { stroke: var(--amb) !important }
+.sport .val { stroke: rgb(255, 81, 64) !important }
+.tabs6 { max-width: none; gap: 6px }
+.tabs6 button { display: grid; justify-items: center; align-content: center; gap: 4px; height: 66px; flex: 1 1 0px; min-width: 0px; padding: 0px 2px; background: none; box-shadow: none; font-size: 14.5px; color: rgb(219, 227, 246); border-radius: 16px }
+.tabs6 .ap { width: 34px; border-radius: 10px; box-shadow: none }
+.tabs6 button > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis }
+.tabs6 button:hover { background: rgba(255, 255, 255, 0.09) }
+.tabs6 [aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--amb); background: rgba(255, 255, 255, 0.15) !important }
+.mepos img, .live[data-on="auto"] .mepos img { width: 150px; left: -75px; top: -76px }
+.mid canvas.flat { background-position: center 60% }
+@media (min-width: 1101px){
+.live { width: min(-40px + 100vw, 1880px); margin-left: calc(50% - (0.5 * min(-40px + 100vw, 1880px))); height: clamp(560px, -282px + 100svh, 880px); grid-template-columns: var(--l) minmax(0,1fr) var(--r); grid-template-rows: minmax(0px, 1fr) 86px; gap: 0px; padding: 10px; border-radius: 38px; overflow: hidden; box-shadow: rgb(0, 0, 0) 0px 0px 0px 1px, rgb(107, 118, 144) 0px 0px 0px 2px, rgb(9, 11, 17) 0px 0px 0px 10px, rgb(58, 66, 87) 0px 0px 0px 11px, rgba(0, 0, 0, 0.8) 0px 40px 70px -34px }
+.pn { border-radius: 0px; box-shadow: none; background: none }
+.mid { grid-area: 1 / 1 / auto / -1; border-radius: 28px 28px 0px 0px; background: rgb(8, 12, 23) }
+.clus { grid-area: 1 / 1; z-index: 3; padding: 20px 26px 0px 22px; background: rgb(8, 11, 21); border-radius: 28px 0px 0px; pointer-events: none }
+.clus .own { pointer-events: auto }
+.tools6 { grid-area: 1 / 3; z-index: 3; padding: 20px 20px 12px 22px; background: rgb(8, 11, 21); border-radius: 0px 28px 0px 0px }
+.bar6 { grid-area: 2 / 1 / auto / -1; background: rgb(8, 11, 21); border-radius: 0px 0px 28px 28px; border-top: 2px solid var(--amb); padding: 0px 18px }
+.tabs6 { max-width: 980px }
+.turn6 { left: calc(var(--l) + 8px); top: 18px }
+.eta6 { right: calc(var(--r) + 4px); top: 18px }
+.zm { right: calc(var(--r) + 4px); bottom: 18px }
+.live .over { inset: 0 var(--r) 0 var(--l) }
+.live[data-on="auto"] .mid canvas { inset: 16px auto auto calc(var(--l) + 10px); width: calc((100% - var(--l) - var(--r))*.6 - 16px); height: calc(100% - 100px) }
+.live[data-on="auto"] .turn6 { left: calc(var(--l) + 22px); top: 28px }
+.live[data-on="auto"] .song { right: calc(var(--r) + 10px); top: 16px; width: calc((100% - var(--l) - var(--r))*.4 - 12px); height: calc(100% - 100px) }
+.task { left: calc(var(--l) + 10px); right: calc(var(--r) + 10px); bottom: 16px }
+.own { width: calc(100% + 30px); margin: 0px -20px 0px -10px; border-radius: 0px }
+.tg .ap { width: clamp(50px, 4vw, 68px) }
+}
+@media (max-width: 1100px){
+.tools6 { grid-template-columns: minmax(0px, 1fr) minmax(280px, 320px) }
+.tabs6 button { height: 62px }
+.bar6 { border-top: 2px solid var(--amb) }
+.live[data-on="auto"] .task { bottom: 12px }
+.mid, .clus { height: 500px }
+}
+@media (max-width: 760px){
+.tools6 { grid-template-columns: minmax(0px, 1fr) }
+.mid { height: 440px }
+.clus { height: 190px }
+.tabs6 { display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)) }
+.big6 { grid-template-columns: minmax(0px, 1fr); justify-items: center; text-align: center; gap: 8px }
+.big6 > div { width: 100% }
+.big6 .cov { width: 104px }
+.list6 { gap: 6px }
+.list6 button { grid-template-columns: 34px minmax(0px, 1fr); gap: 8px; padding: 5px 8px 5px 5px; font-size: 15px }
+.list6 img { width: 34px; height: 34px }
+.list6 small, .list6 .eq6 { display: none !important }
+.mus { gap: 8px; padding: 12px; align-content: start }
+.vl { margin-top: 0px }
+.big6 .seek { height: 32px; margin-top: 4px }
+.big6 .mc { margin-top: 0px }
+.apg li:nth-child(n+7) { display: block }
+.apg { grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 6px }
+.apg .ap { width: 50px }
+.apg button { font-size: 14px; gap: 4px; padding: 3px 0px }
+.song .mc { gap: 0px }
+.song .mc button { width: 38px; height: 44px }
+.song .mc .pp { width: 44px; height: 44px }
+.song b { font-size: 17px }
+.live .stt { gap: 12px }
+.stt button { height: 44px; padding: 0px 16px; font-size: 16px }
+.stt .sw { width: 44px; padding: 0px }
+}
+@media (max-width: 350px){
+.snd { position: relative }
+.snd > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+}
+.live { background: rgb(5, 7, 13) }
+.pn, .clus, .tools6 { background: rgb(8, 11, 21); box-shadow: none }
+.bar6 { background: rgb(8, 11, 21) }
+.live .play { background: rgb(23, 38, 79) }
+.song { background: rgb(26, 33, 56) }
+.turn6, .live[data-on="auto"] .turn6 { background: rgb(21, 87, 192); box-shadow: none }
+.eta6, .zm { background: rgb(11, 15, 28); box-shadow: none }
+.live .ap { box-shadow: none }
+.live #hold { background: rgb(28, 36, 56); box-shadow: none }
+.mus6 { background: rgb(21, 28, 46); box-shadow: none }
+.veh img { width: 112% }
+@media (max-width: 760px){
+.bar6 { flex-wrap: wrap; gap: 6px 0px }
+.bar6 .temp { flex: 0 0 auto }
+.bar6 .temp button { width: 38px }
+.bar6 .temp output { font-size: 21px; min-width: 2.2em }
+.tabs6 button { font-size: 12.5px; letter-spacing: -0.01em }
+.tabs6 button > span:last-child { overflow: visible }
+}
+@media (max-width: 350px){
+.bar6 .temp button { width: 32px }
+.bar6 .temp output { font-size: 19px }
+.tabs6 button { font-size: 11.5px }
+}
+.veh img { mix-blend-mode: lighten; mask: linear-gradient(rgba(0, 0, 0, 0) 5%, rgb(0, 0, 0) 14%, rgb(0, 0, 0) 84%, rgba(0, 0, 0, 0)) }
+.live .veh { background: rgb(8, 11, 21) }
+@media (max-width: 1100px){
+.song .wv i:nth-child(2n) { display: none }
+.apg { grid-template-columns: repeat(3, minmax(0px, 1fr)) }
+}
+@media (max-width: 760px){
+.tabs6 { gap: 2px }
+.tabs6 button { padding: 4px 0px; height: auto; min-height: 64px; align-content: start }
+.tabs6 button > span:last-child { white-space: normal; line-height: 1.15; text-align: center }
+}
+@media (max-width: 430px){
+.apg { grid-template-columns: repeat(2, minmax(0px, 1fr)) }
+.apg button { font-size: 13px }
+.song .wv i:not(:nth-child(4n+1)) { display: none }
+}
+@media (max-width: 350px){
+.song { padding: 10px 6px }
+.song .mc { justify-content: center }
+.song .mc button { width: 26px; min-width: 0px; padding: 0px }
+.song .mc .pp { width: 36px; height: 36px }
+.song .mc svg { width: 20px }
+}
+@media (min-width: 1101px){
+.live { --h: clamp(560px,100svh - 282px,880px) }
+.spd { width: min(100%,310px,calc(var(--h) - 350px)) }
+}
+.live .veh img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; mix-blend-mode: normal; mask: linear-gradient(rgb(0, 0, 0) 82%, rgba(0, 0, 0, 0)) }
+.own { mix-blend-mode: normal; mask: radial-gradient(54% 58% at 50% 53%, rgb(0, 0, 0) 45%, rgba(0, 0, 0, 0) 96%) }
+@keyframes wv { 100% { transform: scaleY(0.45); } }
+@keyframes eq6 { 100% { transform: scaleY(1); } }
+@media (min-width: 761px) and (max-width: 1000px){
+.tabs6 button { font-size: 13px; letter-spacing: -0.01em; padding: 0px }
+}
+/* phone: the map with speed and the eight pages, nothing stacked below */
+@media (max-width: 760px){
+.mid { height: 372px }
+.tools6, .bar6 .temp, .eta6, .spd > svg, .trip { display: none }
+.clus { position: absolute; z-index: 3; left: 20px; top: 318px; width: auto; height: auto; padding: 7px 15px 8px; border-radius: 14px; background: rgb(11, 15, 28); display: block; pointer-events: none }
+.live:not([data-on="map"]) .clus { display: none }
+.spd, .spd > div { position: static; width: auto; display: flex; align-items: baseline; gap: 6px; margin: 0px; inset: auto }
+.spd b { font-size: 29px }
+.bar6 { padding: 6px; position: static }
+.live #hold { position: absolute; right: 20px; top: 20px; z-index: 4; width: 46px; height: 46px; background: rgb(11, 15, 28) }
+.live:not([data-on="map"]) #hold { display: none }
+.tabs6 button { min-height: 62px }
+.cvs img { max-height: 118px }
+.live .cvs { gap: 10px; padding: 10px 12px }
+.cvs .dl { min-height: 56px }
+.list6 { grid-template-columns: repeat(4, minmax(0px, 1fr)) }
+.list6 button { grid-template-columns: minmax(0px, 1fr); justify-items: center; text-align: center; gap: 4px; padding: 6px 2px; font-size: 13px; line-height: 1.15; letter-spacing: -0.02em }
+.big6 .cov { width: 82px }
+.mus { gap: 6px }
+}
+@media (max-width: 350px){
+.big6 .cov { width: 64px }
+.stt .sw { width: 38px }
+.live a[href^="mailto"] { font-size: 14px; letter-spacing: -0.03em }
+.live .stt { gap: 8px }
+}
+@media (min-width: 761px) and (max-width: 1000px){
+.tabs6 button { font-size: 13px; letter-spacing: -0.02em }
+}
+/* the car in any colour */
+.live[data-on="car"] .veh { grid-template-rows: minmax(0px, 1fr) auto auto auto }
+.veh img, #turnc { grid-area: 1 / 1 }
+.live .veh #turnc { position: static; visibility: visible; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 58%; pointer-events: none; mask: linear-gradient(rgb(0, 0, 0) 82%, rgba(0, 0, 0, 0)) }
+.live .veh #turnc[hidden] { display: none }
+.veh .pnt { --ink: #fff; width: 100%; max-width: 520px; padding: 0px 10px }
+.veh .pnt .sw { width: auto; flex: 1 1 0; max-width: 40px; height: 40px }
+.stt [data-paints] { gap: 8px }
+.stt [data-paints] .sw { width: 40px; height: 40px; flex: none; box-shadow: inset 0px 0px 0px 1px rgba(255, 255, 255, 0.28) }
+.stt [data-paints] .sw[aria-pressed="true"], .stt .any.on { box-shadow: rgb(10, 14, 26) 0px 0px 0px 3px, rgb(255, 255, 255) 0px 0px 0px 5px }
+.stt .sw.any { position: relative; display: block; cursor: pointer; background: radial-gradient(circle, var(--c) 31%, rgba(0, 0, 0, 0) 34%), conic-gradient(#ff3b30, #ffcc00, #34c759, #00c7e6, #3a6bff, #b04bff, #ff3b30) !important }
+@media (max-width: 760px){
+.live .veh p { display: none }
+.live .veh img, .live .veh #turnc { height: auto; aspect-ratio: 1.86; align-self: center; mask: linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 16%, rgb(0, 0, 0) 80%, rgba(0, 0, 0, 0)) }
+.stt [data-paints] { gap: 6px 9px }
+.stt [data-paints] .sw { width: 33px; height: 33px }
+}

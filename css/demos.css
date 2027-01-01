@@ -1,0 +1,87 @@
+/* The working displays that explain each project */
+.demo { --b: #3f95ff; --gr: #35d98f; --rd: #ff5f6d; --am: #ffb545; --pn: #131a30; --ln: #2a3558; --tx: #eef2ff; --sf: #aab6da; container-type: inline-size; color: var(--tx); background: linear-gradient(160deg, #0d1222, #090c17); font-size: 16px; line-height: 1.4; display: flex; flex-direction: column }
+.demo > canvas, .d-main { flex: 1; min-height: 0; width: 100% }
+.d-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--ln); font-weight: 650; flex: none }
+.d-top > :last-child { font-weight: 500; font-size: 14px; color: var(--sf); white-space: nowrap; flex: none }
+.d-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--ln); align-items: center; flex: none }
+.demo button { border: 0; background: #1d2747; color: var(--tx); border-radius: 10px; min-height: 42px; padding: 0 15px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s }
+.demo button:hover { background: #2b3a69 } .demo button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
+.demo button[aria-pressed=true] { background: var(--b); color: #04112b }
+.demo button.hot { background: var(--g, var(--b)); color: #0a0d18 } .demo button.hot:hover { filter: brightness(1.12) }
+.demo b.num, .demo .num { font-variant-numeric: tabular-nums }
+.d-note { margin-left: auto; color: var(--sf); font-size: 15px }
+.demo canvas { display: block; touch-action: pan-y }
+
+/* test platform */
+.plat { position: relative; display: grid; grid-template: "a h d" 1fr "b h e" 1fr "c h f" 1fr / minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr); gap: 16px clamp(30px, 7cqw, 76px); padding: 20px; align-items: stretch }
+.plat > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.plat path { stroke-width: 4; stroke: #2b3454 } .plat path.go { stroke: #fff; stroke-width: 4; stroke-dasharray: 2 26; opacity: 0; animation: cable .9s linear infinite } .plat .lit path:first-child { stroke: var(--c) } .plat .lit .go { opacity: .9 }
+@keyframes cable { to { stroke-dashoffset: -28 } }
+.dev { position: relative; border-radius: 14px; background: var(--pn); box-shadow: inset 0 0 0 1px var(--ln); padding: 13px 15px; display: flex; flex-direction: column; gap: 6px; justify-content: space-between; transition: box-shadow .3s; overflow: hidden; font-size: 15px; color: var(--sf); min-height: 84px }
+.dev.lit { box-shadow: inset 0 0 0 2px var(--c) } .dev > b { color: var(--tx); font-size: clamp(17px, 2.9cqw, 25px); letter-spacing: -.02em; line-height: 1.1 }
+.dev .mini { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .1; transition: opacity .8s } .dev .mini ~ * { position: relative; text-shadow: 0 1px 6px #000 } .dev.up .mini { opacity: .78 }
+.dev .bar0 { height: 7px; border-radius: 4px; background: #26304f; overflow: hidden } .bar0 i { display: block; height: 100%; width: var(--p, 0%); background: var(--c) }
+.dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px } .dots i { aspect-ratio: 1; border-radius: 1px; background: #2a3558 } .dots i.k { background: var(--gr) }
+.hub { grid-area: h; border-radius: 20px; background: radial-gradient(circle at 50% 36%, #1c2b58, #10162b 72%); box-shadow: inset 0 0 0 1.5px #3c5190, 0 0 60px #2f8bff33; display: grid; place-content: center; justify-items: center; text-align: center; gap: 8px; padding: 14px; z-index: 1 }
+.hub svg { width: clamp(104px, 20cqw, 178px) } .hub circle { stroke: #26345f; stroke-width: 7 } .hub .pr { stroke: var(--c, #3f95ff); stroke-dasharray: var(--p, 0) 100; transform: rotate(-90deg); transform-origin: 50% 50% } .hub text { fill: #fff; stroke: none; font: 700 23px Archivo; text-anchor: middle; letter-spacing: -.03em } .hub strong { font-size: clamp(17px, 2.7cqw, 23px); letter-spacing: -.02em; line-height: 1.15; min-height: 2.3em; display: grid; align-items: center }
+
+/* performance */
+.perf { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 218px; min-height: 0 } .perf canvas { width: 100%; height: 100%; cursor: crosshair } .procs { border-left: 1px solid var(--ln); padding: 14px 16px; display: grid; gap: 4px; align-content: start; font-size: 15px } .procs li { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 8px; color: var(--sf) } .procs li b { color: var(--tx) } .procs li.bad { background: #ff5f6d26; color: #ffd6da } .procs p { color: var(--sf); padding: 8px 10px }
+
+/* reboot test */
+.boot-t { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); min-height: 0 } .cells { padding: 18px; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: clamp(2px, .5cqw, 5px); align-content: start } .demo .cells > * { position: relative; min-height: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: 3px; opacity: 1; background: #1b2442; pointer-events: none } .demo .cells .ok { background: #23a56d } .demo .cells .run { background: #fff } .demo .cells .bad { background: var(--rd); pointer-events: auto; box-shadow: 0 0 14px #ff5f6d99 } .demo .cells .bad::after { content: ""; position: absolute; inset: -9px } .demo .cells .bad[aria-pressed=true] { box-shadow: 0 0 0 3px #fff }
+.log { border-left: 1px solid var(--ln); padding: 16px 18px; font: 500 14px/1.75 "Cascadia Code", Consolas, "SF Mono", Menlo, monospace; color: #b5c0e0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end } .log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none } .log .r { color: #ff9aa3 } .log .g { color: #6fe7b0 } .log .w { color: #fff }
+
+/* radio */
+.radio { display: flex; flex-direction: column; min-height: 0 } .radio .fq { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 16px 22px 0 } .radio .fq strong { font-size: clamp(50px, 12cqw, 104px); font-stretch: 112%; font-weight: 700; letter-spacing: -.05em; line-height: .95 } .radio .fq small { font-size: 20px; color: var(--sf); letter-spacing: 0; font-weight: 500; margin-left: 8px } .radio canvas { flex: 1; min-height: 0; width: 100%; cursor: ew-resize } .chk { display: grid; gap: 4px; font-size: 15px; color: var(--sf) } .chk li { display: flex; gap: 9px; align-items: center } .chk li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px #46537e; flex: none } .chk .k { color: var(--tx) } .chk .k::before { background: var(--gr); box-shadow: none }
+
+/* remote */
+.far { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(36px, 11cqw, 120px); padding: 24px; align-items: center } .far > svg { position: absolute; inset: 0; width: 100%; height: 100% } .far path { stroke: #34416e; stroke-width: 3; stroke-dasharray: 3 9 } .far circle { fill: #fff; stroke: #3f95ff; stroke-width: 5; opacity: 0 } .far h4 { margin: 0 0 10px; font-size: 16px; font-weight: 600; color: var(--sf) } .lap { border-radius: 12px; background: var(--pn); box-shadow: inset 0 0 0 1px var(--ln); padding: 12px; display: grid; gap: 8px } .lap::after { content: ""; height: 9px; margin: 4px -24px -21px; border-radius: 2px 2px 9px 9px; background: linear-gradient(#56628a, #2b3453) } .demo .lap button { text-align: left; min-height: 46px }
+.hu { position: relative; border-radius: 12px; aspect-ratio: 1.72; background: #05070e; box-shadow: 0 0 0 7px #141a2c, 0 0 0 8px #4a5470; overflow: hidden; z-index: 1 } .hu > div { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; display: grid; place-content: center; text-align: center; gap: 4px; padding: 16px } .hu > .on { opacity: 1 } .hu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.58) } .hu strong { font-size: clamp(22px, 5.4cqw, 44px); line-height: 1.05; letter-spacing: -.03em; position: relative } .hu span { position: relative } .hu .tap { position: absolute; width: 74px; height: 74px; border-radius: 50%; border: 4px solid #fff; margin: -37px; opacity: 0; z-index: 3 }
+
+/* owner */
+.own0 { padding: 18px 20px; display: grid; grid-template-columns: 9.4em repeat(4, minmax(0, 1fr)); grid-template-rows: auto repeat(3, minmax(0, 1fr)); gap: 0 } .own0 .h { font-size: 15px; color: var(--sf); padding: 0 8px 12px; text-align: center } .own0 .ft { font-weight: 650; font-size: clamp(16px, 2.6cqw, 21px); display: flex; align-items: center } .own0 .ln { position: relative; border-top: 1px solid var(--ln); grid-column: 1 / -1; display: grid; grid-template-columns: subgrid } .own0 .ln i { position: relative; border-left: 1px dashed var(--ln) } .own0 .tk { position: absolute; top: 50%; left: calc(9.4em + (100% - 9.4em) * var(--x)); transform: translate(-50%, -50%); background: var(--c); color: #0a0d18; font-weight: 650; font-size: 14px; border-radius: 9px; padding: 8px 11px; white-space: nowrap; transition: background .4s }
+
+/* BDD */
+.bdd { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 0 } .gk { padding: 20px 6px; font: 500 clamp(13px, 2.1cqw, 17px)/1.5 "Cascadia Code", Consolas, "SF Mono", Menlo, monospace } .gk div { padding: 8px 14px; border-left: 3px solid transparent; color: #b5c0e0 } .gk em { font-style: normal; color: #b98aff; font-weight: 700 } .gk .on { background: #3f95ff24; border-color: var(--b); color: #fff } .gk .k { color: #8ff0c0 } .gk .k::after { content: " ✓" } .bdd .hu { margin: auto 26px auto 20px; align-self: center; width: calc(100% - 46px) }
+
+/* lab */
+.lab { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: clamp(3px, .8cqw, 8px); padding: 20px; align-content: center } .demo .lab button { position: relative; min-height: 0; padding: 0; aspect-ratio: 1.15; border-radius: 5px; background: #1c6b4c; display: grid; place-items: center } .demo .lab button:hover { background: #2aa873 } .demo .lab .used { background: #53351a } .demo .lab .mine { background: var(--b) } .lab svg { width: 46%; stroke-width: 2.6; opacity: 0; color: #ffc46b } .lab .used svg, .lab .mine svg { opacity: 1 } .lab .mine svg { color: #04112b }
+
+/* freeze */
+.fz { display: flex; flex-direction: column; min-height: 0 } .film { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 20px 20px 4px } .film canvas { width: 100%; aspect-ratio: 1.35; border-radius: 7px; box-shadow: 0 0 0 1px var(--ln) } .film .same { box-shadow: 0 0 0 3px var(--rd) } .fz > canvas { flex: 1; min-height: 0; width: 100% }
+
+/* emergency */
+.sos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 20px; padding: 20px 28px } .demo .sos .sb { justify-self: center; width: clamp(130px, 27cqw, 230px); min-height: 0; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #ff6a5e, #c3121f 72%); color: #fff; font-size: clamp(36px, 8cqw, 66px); font-stretch: 120%; font-weight: 800; padding: 0; box-shadow: 0 0 0 9px #2a0d14, 0 0 0 11px #6d2230, 0 0 80px #ff2f3f66 } .sos.call .sb { animation: sos 1.3s infinite } @keyframes sos { 50% { box-shadow: 0 0 0 9px #2a0d14, 0 0 0 11px #ff5f6d, 0 0 130px #ff2f3fcc } } .sos ol { display: grid; gap: 3px } .sos li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; padding: 9px 4px; border-bottom: 1px solid var(--ln); color: var(--sf); font-size: clamp(16px, 2.5cqw, 20px) } .sos li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px #46537e } .sos .on { color: #fff } .sos .on::before { box-shadow: inset 0 0 0 5px var(--am) } .sos .k { color: #fff } .sos .k::before { background: var(--gr); box-shadow: none } .sos li small { font-size: 15px; color: var(--sf) }
+
+@container (max-width: 620px) {
+  .d-top { padding: 10px 13px; font-size: 14px; letter-spacing: -.01em } .d-top > :last-child { font-size: 13px } .d-bar { padding: 9px 10px; gap: 6px } .demo button { padding: 0 11px; font-size: 14px } .d-note { display: none }
+  .plat { grid-template: "h h" auto "a d" 1fr "b e" 1fr "c f" 1fr / 1fr 1fr; gap: 8px; padding: 10px } .plat > svg { display: none } .hub { grid-template-columns: auto minmax(0, 1fr); text-align: left; align-items: center; padding: 9px 14px; gap: 14px } .hub svg { width: 66px } .hub strong { min-height: 0; justify-self: start; font-size: 18px } .dev { padding: 9px 11px; min-height: 0; font-size: 14px }
+  .perf { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto } .procs { border: 0; border-top: 1px solid var(--ln); grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px; gap: 2px } .procs li { padding: 4px 7px; font-size: 14px } .procs p { display: none }
+  .boot-t { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) } .cells { padding: 12px; gap: 3px } .log { border: 0; border-top: 1px solid var(--ln); padding: 8px 12px; font-size: 12.5px }
+  .radio .fq { padding: 12px 14px 0; gap: 8px } .radio .fq small { font-size: 15px; margin-left: 4px } .chk { font-size: 14px }
+  .far { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 12px 18px 14px; align-content: center } .far h4 { margin-bottom: 7px } .lap { grid-template-columns: 1fr 1fr; gap: 6px; padding: 9px } .lap::after { display: none } .demo .lap button { min-height: 42px } .hu { max-height: 190px; width: auto; margin-inline: auto; display: block; aspect-ratio: 1.72; height: 170px }
+  .own0 { padding: 12px 10px; grid-template-columns: 5.6em repeat(4, minmax(0, 1fr)) } .own0 .h { font-size: 13px; padding: 0 2px 8px } .own0 .tk { left: calc(5.6em + (100% - 5.6em) * var(--x)); font-size: 12.5px; padding: 6px 7px } .own0 .ft { font-size: 15px }
+  .bdd { grid-template-columns: minmax(0, 1fr); align-content: center } .gk { padding: 8px 2px } .gk div { padding: 5px 10px } .bdd .hu { margin: 8px auto; width: auto }
+  .lab { grid-template-columns: repeat(10, minmax(0, 1fr)); padding: 12px; gap: 4px } .demo .lab button { aspect-ratio: .95 }
+  .film { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 12px 12px 0; gap: 6px } .film canvas:nth-child(-n+3) { display: none }
+  .sos { grid-template-columns: minmax(0, 1fr); padding: 14px 18px; gap: 16px; align-content: center } .sos li { padding: 6px 2px } .demo .sos .sb { width: 120px; font-size: 34px }
+}
+@container (max-width: 620px) {
+  .d-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none } .d-bar > * { flex: none } .d-bar:has(> :nth-child(5)) { gap: 5px } .demo .d-bar:has(> :nth-child(5)) button { padding: 0 2px; flex: 1 1 auto; font-size: 13px; letter-spacing: -.02em }
+  .dev { padding: 7px 11px; gap: 2px } .dev > b { font-size: 17px } .hub svg { width: 56px } .dots { grid-template-columns: repeat(30, 1fr) }
+  .procs li { flex-direction: column; gap: 0; padding: 2px 7px; line-height: 1.3 }
+  .cells { grid-template-columns: repeat(28, minmax(0, 1fr)); gap: 2px } .demo .cells > * { border-radius: 2px }
+}
+.rep { display: none }
+@container (max-width: 620px) {
+  .d-bar > span { flex: 1 1 0; min-width: 0; line-height: 1.25 } .d-bar > .rep { display: block; flex: none; font-size: 14px; color: var(--sf) } .d-bar .pre { display: none } .d-bar:has(.rep) button { flex: 1 1 auto; padding: 0 6px }
+  .own0 { grid-template-columns: 74px repeat(4, minmax(0, 1fr)) } .own0 .h { font-size: 12px; letter-spacing: -.03em; padding-inline: 0 } .own0 .ft { font-size: 14.5px } .own0 .tk { left: min(74px + (100% - 74px) * var(--x), 100% - 42px) }
+  .far { gap: 24px } .far h4 { margin-bottom: 5px; font-size: 15px } .hu { height: 148px; max-width: 100% }
+}
+@container (max-width: 300px) {
+  .d-top { font-size: 13px; padding-inline: 10px } .d-bar { padding-inline: 8px } .demo .d-bar:has(> :nth-child(5)) { gap: 4px } .demo .d-bar:has(> :nth-child(5)) button { font-size: 11px; letter-spacing: -.03em; padding: 0 } .d-bar:has(.rep) button { padding: 0 4px; font-size: 13px }
+  .dots { display: none } .dev { padding-block: 5px; gap: 0; line-height: 1.2 } .own0 .h { font-size: 10.5px; letter-spacing: -.05em } .hu { height: 122px } .far { gap: 18px }
+  .radio .fq strong { font-size: 38px } .radio .fq small { display: block; margin: 4px 0 0; font-size: 14px } .chk { font-size: 13px }
+}
+@container (max-width: 335px) { .dev { font-size: 12.5px; letter-spacing: -.02em; padding-inline: 8px } }
